@@ -92,4 +92,75 @@ document.addEventListener("DOMContentLoaded", function () {
         // Apply initial filtering
         filterCitizens();
     }
+
+    // Applications page: dependent category, service and option filters
+    const categoryFilter = document.getElementById("category_id");
+    const serviceFilter = document.getElementById("service_id");
+    const optionFilter = document.getElementById("option_id");
+
+    if (categoryFilter && serviceFilter && optionFilter) {
+        function filterApplicationOptions() {
+            const selectedCategory = categoryFilter.value;
+            const selectedService = serviceFilter.value;
+
+            // Filter services by selected category
+            Array.from(serviceFilter.options).forEach(function (option) {
+                if (!option.value) return;
+
+                const matchesCategory =
+                    !selectedCategory ||
+                    option.dataset.categoryId === selectedCategory;
+
+                option.hidden = !matchesCategory;
+                option.disabled = !matchesCategory;
+            });
+
+            // Clear service if it no longer belongs to the category
+            const selectedServiceOption =
+                serviceFilter.options[serviceFilter.selectedIndex];
+
+            if (
+                selectedService &&
+                selectedServiceOption &&
+                selectedServiceOption.disabled
+            ) {
+                serviceFilter.value = "";
+            }
+
+            const activeService = serviceFilter.value;
+
+            // Filter options by selected service
+            Array.from(optionFilter.options).forEach(function (option) {
+                if (!option.value) return;
+
+                const matchesService =
+                    !activeService ||
+                    option.dataset.serviceId === activeService;
+
+                option.hidden = !matchesService;
+                option.disabled = !matchesService;
+            });
+
+            // Clear an option that no longer belongs to the service
+            const selectedOption =
+                optionFilter.options[optionFilter.selectedIndex];
+
+            if (selectedOption && selectedOption.disabled) {
+                optionFilter.value = "";
+            }
+        }
+
+        categoryFilter.addEventListener(
+            "change",
+            filterApplicationOptions
+        );
+
+        serviceFilter.addEventListener(
+            "change",
+            filterApplicationOptions
+        );
+
+        // Apply filters when the page initially loads
+        filterApplicationOptions();
+    }
 });
