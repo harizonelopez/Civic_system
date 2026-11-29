@@ -46,13 +46,10 @@ def dashboard():
     )
     recent_applications = applications[:5]
 
-    unread_notifications = Notification.query.filter_by(  # Retrieve the citizen's nitifications
-        user_id=current_user.id,
-        is_read=False
-    ).count()
+    # Retrieve the citizen's nitifications
+    unread_notifications = Notification.query.filter_by(user_id=current_user.id, is_read=False).count()
 
-    return render_template(
-        "citizen/dashboard.html",
+    return render_template("citizen/dashboard.html",
         total_applications=total_applications,
         pending_applications=pending_applications,
         completed_applications=completed_applications,
@@ -98,11 +95,7 @@ def edit_profile():
                 current_app.logger.exception("Password change failed.")
                 flash("Unable to update password. Try again.", "danger")
 
-        return render_template(
-            "citizen/edit_profile.html",
-            form=form,
-            password_form=password_form,
-        )
+        return render_template("citizen/edit_profile.html", form=form, password_form=password_form)
 
     # Handle profile updates independently.
     if form.submit.data and form.validate_on_submit():
@@ -119,14 +112,8 @@ def edit_profile():
         ).first()
 
         if existing_id:
-            form.national_id.errors.append(
-                "National ID already registered with another account."
-            )
-            return render_template(
-                "citizen/edit_profile.html",
-                form=form,
-                password_form=password_form,
-            )
+            form.national_id.errors.append("National ID already taken.")
+            return render_template("citizen/edit_profile.html", form=form, password_form=password_form)
 
         if phone_number:
             existing_phone = User.query.filter(
@@ -135,14 +122,9 @@ def edit_profile():
             ).first()
 
             if existing_phone:
-                form.phone_number.errors.append(
-                    "Phone number already registered with another account."
-                )
-                return render_template(
-                    "citizen/edit_profile.html",
-                    form=form,
-                    password_form=password_form,
-                )
+                form.phone_number.errors.append("Phone number already registered with another account.")
+
+                return render_template("citizen/edit_profile.html", form=form, password_form=password_form)
 
         current_user.first_name = form.first_name.data.strip()
         current_user.last_name = form.last_name.data.strip()
@@ -152,7 +134,7 @@ def edit_profile():
 
         try:
             db.session.commit()
-            flash("Profile details update successfull.", "success")
+            flash("Profile details updated.", "success")
 
             if (
                 next_page
@@ -168,10 +150,6 @@ def edit_profile():
             current_app.logger.exception("Profile update failed.")
             flash("Unable to update your profile. Try again.", "danger")
 
-    return render_template(
-        "citizen/edit_profile.html",
-        form=form,
-        password_form=password_form,
-    )
+    return render_template("citizen/edit_profile.html", form=form, password_form=password_form)
 
 
