@@ -64,8 +64,7 @@ def dashboard():
         .all()
     )
 
-    return render_template(
-        "admin/dashboard.html",
+    return render_template("admin/dashboard.html",
         total_applications=total_applications,
         pending_applications=pending_applications,
         processing_applications=processing_applications,
@@ -137,11 +136,9 @@ def applications():
     )
 
     services = (Service.query.order_by(Service.name.asc()).all())
-
     service_options = (ServiceOption.query.order_by(ServiceOption.name.asc()).all())
 
-    return render_template(
-        "admin/applications.html",
+    return render_template("admin/applications.html",
         applications=applications,
         categories=categories,
         services=services,
@@ -488,14 +485,10 @@ def support_request_details(request_id):
             ]
 
             if status_changed:
-                message_parts.append(
-                    f"New status: {status.replace('_', ' ').title()}."
-                )
+                message_parts.append(f"New status: {status.replace('_', ' ').title()}.")
 
             if response_changed and response:
-                message_parts.append(
-                    f"Admin response: {response}"
-                )
+                message_parts.append(f"Admin response: {response}")
 
             create_notification(
                 user_id=support_request.citizen_id,
