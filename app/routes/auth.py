@@ -18,7 +18,7 @@ from app.forms.auth import (
     PasswordResetForm,
 )
 from urllib.parse import urlsplit
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 
