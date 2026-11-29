@@ -1714,3 +1714,90 @@
     }
 }
 
+/* =====================================================
+   ADMIN APPLICATIONS FILTERS & SEARCH
+===================================================== */
+.application-filter-form {
+    margin-top: 22px;
+}
+
+.application-filter-form .form-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #dce8f5;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.application-filter-form .form-select {
+    min-height: 48px;
+    padding: 11px 42px 11px 15px;
+    color: #eaf2fb;
+    background-color: rgba(12, 29, 49, 0.88);
+    border: 1px solid rgba(130, 169, 205, 0.25);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.application-filter-form .form-select:focus {
+    color: #ffffff;
+    background-color: #102944;
+    border-color: #36b7c8;
+    box-shadow: 0 0 0 3px rgba(54, 183, 200, 0.15);
+    outline: none;
+}
+
+.application-filter-form .form-select option {
+    color: #eaf2fb;
+    background-color: #102944;
+}
+
+.application-filter-form .form-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.application-filter-form .btn {
+    min-height: 43px;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.application-filter-form .btn-primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, #087f9b, #16a6b5);
+    border: none;
+}
+
+.application-filter-form .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(22, 166, 181, 0.25);
+}
+
+.application-filter-form .btn-outline-secondary {
+    color: #85a5ca;
+    border-color: rgba(17, 64, 219, 0.35);
+    background: rgba(71, 135, 165, 0.04);
+}
+
+.application-filter-form .btn-outline-secondary:hover {
+    color: #54b471;
+    background: rgba(111, 165, 120, 0.1);
+    border-color: #2310cc;
+}
+
+@media (max-width: 576px) {
+    .application-filter-form .d-flex {
+        flex-direction: column;
+    }
+
+    .application-filter-form .btn {
+        width: 100%;
+    }
+}
+
+
