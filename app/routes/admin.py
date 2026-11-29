@@ -1,6 +1,13 @@
 from flask import Blueprint, render_template, flash, redirect, request, url_for
 from flask_login import login_required, current_user
-from app.models import ServiceRequest, ApplicationRemark, User
+from app.models import (
+    ServiceRequest,
+    ApplicationRemark,
+    User,
+    Service,
+    ServiceCategory,
+    ServiceOption
+)
 from app.models.support_request import SupportRequest
 from app.extensions import db
 from datetime import datetime, timezone
@@ -75,13 +82,75 @@ def applications():
         flash("Access denied", "danger")
         return redirect("/")
 
+    # Read selected filters
+    category_id = request.args.get("category_id", type=int)
+    service_id = request.args.get("service_id", type=int)
+    option_id = request.args.get("option_id", type=int)
+
+    status = request.args.get("status", "").strip().lower()
+    allowed_statuses = [
+        "submitted",
+        "processing",
+        "approved",
+        "completed",
+        "rejected",
+        "cancelled"
+    ]
+
+    if status not in allowed_statuses:
+        status = ""
+
+    # Base applications query
+    applications_query = ServiceRequest.query
+
+    # Filter by service category
+    if category_id:
+        applications_query = (
+            applications_query
+            .join(ServiceRequest.service)
+            .filter(Service.category_id == category_id)
+        )
+
+    # Filter by service
+    if service_id:
+        applications_query = applications_query.filter(ServiceRequest.service_id == service_id)
+
+    # Filter by service option
+    if option_id:
+        applications_query = applications_query.filter(ServiceRequest.service_option_id == option_id)
+
+    # Filter by application status
+    if status:
+        applications_query = applications_query.filter(ServiceRequest.status == status)
+
     applications = (
-        ServiceRequest.query
+        applications_query
         .order_by(ServiceRequest.submitted_at.desc())
         .all()
     )
 
-    return render_template("admin/applications.html", applications=applications)
+    # Load filter dropdown data
+    categories = (
+        ServiceCategory.query
+        .order_by(ServiceCategory.name.asc())
+        .all()
+    )
+
+    services = (Service.query.order_by(Service.name.asc()).all())
+
+    service_options = (ServiceOption.query.order_by(ServiceOption.name.asc()).all())
+
+    return render_template(
+        "admin/applications.html",
+        applications=applications,
+        categories=categories,
+        services=services,
+        service_options=service_options,
+        selected_category_id=category_id,
+        selected_service_id=service_id,
+        selected_option_id=option_id,
+        selected_status=status
+    )
 
 
 @admin_bp.route("/citizens")
