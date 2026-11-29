@@ -18,10 +18,12 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy application files
 COPY --chown=app:app . .
 
-# Run as a non-root user
+# Create writable instance directory
+RUN mkdir -p /app/instance && \
+    chown -R app:app /app/instance
+
 USER app
 
 EXPOSE 8000
 
-# Start Flask using Gunicorn
 CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 4 --timeout 120 run:app"]

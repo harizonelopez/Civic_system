@@ -15,10 +15,6 @@ htmlcov/
 .github/
 
 .pytest_cache/
-instance/
-*.db
-*.sqlite
-*.sqlite3
 
 .vscode/
 .idea/
