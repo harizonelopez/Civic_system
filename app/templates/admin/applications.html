@@ -20,6 +20,130 @@
         </div>
     </section>
 
+    <!-- Filtering & Search -->
+    <section class="dashboard-recent-section">
+        <div class="dashboard-panel">
+            <div class="dashboard-panel-header">
+                <div>
+                    <span class="dashboard-section-label">APPLICATION FILTERS</span>
+                    <h3>Find Applications</h3>
+                    <p>Filter submissions by category, service and option.</p>
+                </div>
+                <div class="recent-applications-icon">
+                    <i class="bi bi-funnel"></i>
+                </div>
+            </div>
+
+            <form method="GET" action="{{ url_for('admin.applications') }}" class="application-filter-form">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label for="category_id" class="form-label">
+                            Service Category
+                        </label>
+                        <select name="category_id"
+                                id="category_id"
+                                class="form-select">
+                            <option value="">All Categories</option>
+
+                            {% for category in categories %}
+                                <option value="{{ category.id }}" {% if selected_category_id == category.id %}selected{% endif %}>
+                                    {{ category.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="service_id" class="form-label">
+                            Service
+                        </label>
+                        <select name="service_id"
+                                id="service_id"
+                                class="form-select">
+                            <option value="">All Services</option>
+
+                            {% for service in services %}
+                                <option value="{{ service.id }}" data-category-id="{{ service.category_id }}" {% if selected_service_id == service.id %}selected{% endif %}>
+                                    {{ service.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="option_id" class="form-label">
+                            Service Option
+                        </label>
+                        <select name="option_id"
+                                id="option_id"
+                                class="form-select">
+                            <option value="">All Options</option>
+
+                            {% for option in service_options %}
+                                <option value="{{ option.id }}" data-service-id="{{ option.service_id }}" {% if selected_option_id == option.id %}selected{% endif %}>
+                                    {{ option.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="status" class="form-label">
+                            Application Status
+                        </label>
+                        <select name="status"
+                                id="status"
+                                class="form-select">
+
+                            <option value="">All Statuses</option>
+                            <option value="submitted"
+                                {% if selected_status == "submitted" %}selected{% endif %}>
+                                Submitted
+                            </option>
+
+                            <option value="processing"
+                                {% if selected_status == "processing" %}selected{% endif %}>
+                                Processing
+                            </option>
+
+                            <option value="approved"
+                                {% if selected_status == "approved" %}selected{% endif %}>
+                                Approved
+                            </option>
+
+                            <option value="completed"
+                                {% if selected_status == "completed" %}selected{% endif %}>
+                                Completed
+                            </option>
+
+                            <option value="rejected"
+                                {% if selected_status == "rejected" %}selected{% endif %}>
+                                Rejected
+                            </option>
+
+                            <option value="cancelled"
+                                {% if selected_status == "cancelled" %}selected{% endif %}>
+                                Cancelled
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-funnel"></i>
+                        Apply Filters
+                    </button>
+
+                    <a href="{{ url_for('admin.applications') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Clear Filters
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
     <section class="dashboard-recent-section">
         <div class="dashboard-panel">
             <div class="dashboard-panel-header recent-panel-header">
