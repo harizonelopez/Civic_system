@@ -28,3 +28,6 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Migration file
+scripts/migrate_sqlite_to_postgres.py
