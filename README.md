@@ -2,6 +2,12 @@
 
 A Flask-based digital public service platform that enables citizens to access public services, submit applications online, track application progress, and communicate with administrators through a centralized portal.
 
+## Live Demo
+
+The Civic System is deployed and accessible online.
+
+- **Live Application:** [https://civic-system-w7ra.onrender.com](https://civic-system-w7ra.onrender.com)
+
 ## Features
 
 - **User Authentication:** Citizen registration, login, logout, and password reset.
